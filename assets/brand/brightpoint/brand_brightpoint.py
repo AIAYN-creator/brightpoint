@@ -19,7 +19,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from PIL import Image
 
-FONT_DIR = Path(r"C:\Program Files\Android\Android Studio\jbr\lib\fonts")
+FONT_DIR = Path(r"C:\Program Files\Android\Android Studio\jbr\lib\fonts")  # any folder with Inter-SemiBold.otf and Inter-Regular.otf
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 INK, WHITE, AMBER, BLACK = "#0E1116", "#FFFFFF", "#FFB000", "#000000"
 MUTED = "#8B949E"
@@ -38,19 +38,9 @@ def mark(main, dot, mid, S=BASE_S, g=BASE_G, dot_r=62.0):
     tl = (cx1 + r * math.cos(a), cy - r * math.sin(a))
     bl = (tl[0], 2 * cy - tl[1])
     tr = (2 * mx - tl[0], tl[1])
-    br = (2 * mx - tl[0], bl[1])
-    ux, uy = tl[0] - br[0], tl[1] - br[1]
-    n = math.hypot(ux, uy)
-    ux, uy = ux / n, uy / n
-    e = 1.5
-    u0 = (br[0] - ux * e, br[1] - uy * e)
-    u1 = (tl[0] + ux * e, tl[1] + uy * e)
     st = f'fill="none" stroke="{main}" stroke-width="{S}" stroke-linecap="butt" stroke-linejoin="miter"'
     f = lambda p: f"{p[0]:.2f},{p[1]:.2f}"
     body = (
-        f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1000">'
-        f'<rect width="1200" height="1000" fill="#fff"/>'
-        f'<path d="M{f(bl)} L{f(tr)}" stroke="#000" stroke-width="{S + 2 * g}" stroke-linecap="butt" fill="none"/></mask>'
         f'<path d="M162,80 L162,{cy}" {st}/>'
         f'<path d="M580,470 L580,830" {st}/>'
         f'<path d="M{f(tl)} A{r},{r} 0 1 0 {f(bl)} L{f(tr)}" {st}/>'
@@ -224,9 +214,6 @@ def card(w, h, tagline, logo_frac=0.56, dy=-0.04):
     s = logo_frac * w / lw
     ty = (h - lh * s) / 2 + dy * h
     parts = [grid(w, h), f'<g transform="translate({(w - lw * s) / 2:.2f},{ty:.2f}) scale({s:.5f})">{inner}</g>']
-    tag, xe = text_block(RG, tagline, 1000, 0, 0, MUTED, 0.16, round_dots=False)
-    ts = (0.0135 * w * 1.9) / 1000 * 1.0
-    ts = h * 0.034 / 0.727 / 1000 * 1000 / 1000
     size = h * 0.036
     tag, xe = text_block(RG, tagline, size, 0, 0, MUTED, 0.16, round_dots=False)
     tx = (w - xe) / 2
@@ -302,9 +289,7 @@ def main(out):
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
         list(ex.map(lambda j: render_png(*j), jobs))
 
-    big = Image.open(icons / "avatar-1024.png").convert("RGBA")
-    big.resize((256, 256), Image.LANCZOS).save(icons / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (256, 256)])
-    # the .ico is built from the small PNGs for sharper small sizes
+    # the .ico is built from the small PNGs, which are sharper than a downscaled large one
     ims = [Image.open(icons / f"favicon-{n}.png").convert("RGBA") for n in (16, 32, 48, 64)]
     ims[-1].save(icons / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)], append_images=ims[:-1])
     print("done", len(jobs), "renders")
