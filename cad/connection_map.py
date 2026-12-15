@@ -202,7 +202,7 @@ def diagram(path):
     height = 90 + sum(60 + line_h * sum(1 for r in rows if r[0] == c) + gap for c in cables) + 60
     image = Image.new("RGB", (width, height), "white")
     d = ImageDraw.Draw(image)
-    d.text((30, 20), "Vernier: connection map (provisional, nothing measured). Box end on the left, machine end on the right.", fill="black", font=bold)
+    d.text((30, 20), "Brightpoint: connection map (provisional, nothing measured). Box end on the left, machine end on the right.", fill="black", font=bold)
     y = 70
     for cable in cables:
         mine = [r for r in rows if r[0] == cable]

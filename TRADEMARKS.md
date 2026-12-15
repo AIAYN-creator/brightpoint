@@ -11,7 +11,7 @@ exception: you may use them unchanged to refer to this project (for example a li
 
 ## What you may not do
 
-- Call your fork, your product or your service "Vernier", or use the logo, so that it can be taken for this project or for something that
+- Call your fork, your product or your service "Brightpoint" or "Vernier", or use the logo, so that it can be taken for this project or for something that
   has its approval.
 - Use the name or the logo on hardware or services that you sell without written permission.
 
