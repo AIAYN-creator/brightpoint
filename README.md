@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/wordmark-dark.png">
-    <img src="assets/brand/wordmark-light.png" alt="Vernier" width="520">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/brightpoint/png/logo-on-dark-2400.png">
+    <img src="assets/brand/brightpoint/png/logo-on-light-2400.png" alt="brightpoint" width="520">
   </picture>
 </p>
 
-<p align="center"><b>Read finer than the ruler.</b><br>An open robotic lab assistant with an LLM copilot and a human who approves every step.</p>
+<p align="center"><b>An open robotic lab assistant with an LLM copilot and a human who approves every step.</b></p>
 
-# Vernier
+# Brightpoint
 
-*Working name; the project started as "Monkey with a Scalpel".* A vernier scale reads between the marks of the ruler: that is what this project does with cameras and a closed loop, reading finer than the mechanics resolve. See [`assets/brand/`](assets/brand/README.md).
+*The project started as "Monkey with a Scalpel" and was called "Vernier" while it was in design; the repository is still named `vernier`.* The name is the bright point a camera sees at the tool tip: everything the system does is measured from it. Brand files and usage are in [`assets/brand/brightpoint/`](assets/brand/brightpoint/README.md).
 
 > Because giving an LLM a robotic arm is like giving a monkey a scalpel. This is the sandbox where we teach it not to cut itself.
 
