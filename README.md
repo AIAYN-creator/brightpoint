@@ -9,7 +9,7 @@
 
 # Brightpoint
 
-*The project started as "Monkey with a Scalpel" and was called "Vernier" while it was in design; the repository is still named `vernier`.* The name is the bright point a camera sees at the tool tip: everything the system does is measured from it. Brand files and usage are in [`assets/brand/brightpoint/`](assets/brand/brightpoint/README.md).
+*The project started as "Monkey with a Scalpel" and was called "Vernier" while it was in design; the repository is named `brightpoint` since 2026-12-15.* The name is the bright point a camera sees at the tool tip: everything the system does is measured from it. Brand files and usage are in [`assets/brand/brightpoint/`](assets/brand/brightpoint/README.md).
 
 > Because giving an LLM a robotic arm is like giving a monkey a scalpel. This is the sandbox where we teach it not to cut itself.
 
