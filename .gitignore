@@ -68,6 +68,14 @@
 !assets/brand/*.png
 !assets/brand/*.svg
 !assets/brand/README.md
+!assets/brand/brightpoint/
+!assets/brand/brightpoint/README.md
+!assets/brand/brightpoint/brand_brightpoint.py
+!assets/brand/brightpoint/*/
+!assets/brand/brightpoint/*/*.png
+!assets/brand/brightpoint/*/*.svg
+!assets/brand/brightpoint/*/*.ico
+!assets/brand/brightpoint/favicon.ico
 !host/toolsim/
 !host/toolsim/*.py
 !host/overlay/
